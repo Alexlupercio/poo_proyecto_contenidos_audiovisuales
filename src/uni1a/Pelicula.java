@@ -3,10 +3,21 @@
  */
 package uni1a;
 
+import java.util.ArrayList;
+import java.util.List;
+
 // Subclase Pelicula que extiende de ContenidoAudiovisual
 public class Pelicula extends ContenidoAudiovisual {
     private String estudio;
-
+    private List<Actor> elenco = new ArrayList<>();
+    
+    public void agregarActor(Actor actor) {
+    	elenco.add(actor);
+    }
+    
+    public List<Actor> getElenco() {
+    	return elenco;
+    }
     public Pelicula(String titulo, int duracionEnMinutos, String genero, String estudio) {
         super(titulo, duracionEnMinutos, genero);
         this.estudio = estudio;
