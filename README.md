@@ -25,66 +25,63 @@ Noviembre 2025
 
 ```mermaid
 classDiagram
-    class ContenidoAudiovisual {
-        - int id
-        - String titulo
-        - int duracionMinutos
-        - String genero
-        + void mostrarDetalles()
-    }
 
-    class Pelicula {
-        - String estudio
-        - List<Actor> elenco
-        + void agregarActor(Actor actor)
-        + List<Actor> getElenco()
-    }
+class ContenidoAudiovisual {
+  - int id
+  - String titulo
+  - int duracionMinutos
+  - String genero
+  - int anioEstreno
+  + void mostrarDetalles()
+}
 
-    class SerieDeTV {
-        - List<Temporada> temporadas
-        + void agregarTemporada(Temporada t)
-        + List<Temporada> getTemporadas()
-    }
+class Pelicula {
+  - String estudio
+  - String paisOrigen
+  - List<Actor> elenco
+  + void agregarActor(Actor actor)
+  + List<Actor> getElenco()
+}
 
-    class Podcast {
-        - String temaPrincipal
-    }
+class SerieDeTV {
+  - List<Temporada> temporadas
+  + void agregarTemporada(Temporada t)
+  + List<Temporada> getTemporadas()
+  + int getTotalEpisodios()
+}
 
-    class VideoJuego {
-        - String plataforma
-    }
+class Temporada {
+  - int numero
+  - int anio
+  - List<ContenidoAudiovisual> episodios
+  + void agregarEpisodio(ContenidoAudiovisual c)
+  + List<ContenidoAudiovisual> getEpisodios()
+}
 
-    class Documental {
-        - String tema
-        - List<Investigador> investigadores
-        + void agregarInvestigador(Investigador i)
-        + List<Investigador> getInvestigadores()
-    }
+class Documental {
+  - String tema
+  - List<Investigador> investigadores
+  + void agregarInvestigador(Investigador i)
+  + List<Investigador> getInvestigadores()
+}
 
-    class Actor {
-        - String nombre
-        - int edad
-    }
+class Actor {
+  - int id
+  - String nombre
+  - String nacionalidad
+}
 
-    class Temporada {
-        - int numeroTemporada
-        - List<ContenidoAudiovisual> episodios
-        + void agregarEpisodio(ContenidoAudiovisual c)
-        + List<ContenidoAudiovisual> getEpisodios()
-    }
+class Investigador {
+  - int id
+  - String nombre
+  - String especialidad
+}
 
-    class Investigador {
-        - String nombre
-        - String area
-    }
+ContenidoAudiovisual <|-- Pelicula
+ContenidoAudiovisual <|-- SerieDeTV
+ContenidoAudiovisual <|-- Documental
 
-    ContenidoAudiovisual <|-- Pelicula
-    ContenidoAudiovisual <|-- SerieDeTV
-    ContenidoAudiovisual <|-- Podcast
-    ContenidoAudiovisual <|-- VideoJuego
-    ContenidoAudiovisual <|-- Documental
-
-    Pelicula "1" o-- "*" Actor : elenco
-    SerieDeTV "1" o-- "*" Temporada : temporadas
-    Temporada "1" o-- "*" ContenidoAudiovisual : episodios
-    Documental "1" o-- "*" Investigador : investigadores
+Pelicula "1" o-- "*" Actor : elenco
+SerieDeTV "1" *-- "*" Temporada : temporadas
+Temporada "1" o-- "*" ContenidoAudiovisual : episodios
+Documental "1" o-- "*" Investigador : investigadores
