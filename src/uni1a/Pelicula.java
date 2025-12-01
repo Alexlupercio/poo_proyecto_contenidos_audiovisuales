@@ -1,12 +1,10 @@
-/**
- * Class Pelicula
- */
+
 package uni1a;
 
 import java.util.ArrayList;
 import java.util.List;
 
-// Subclase Pelicula que extiende de ContenidoAudiovisual
+
 public class Pelicula extends ContenidoAudiovisual {
     private String estudio;
     private List<Actor> elenco = new ArrayList<>();
@@ -31,7 +29,6 @@ public class Pelicula extends ContenidoAudiovisual {
         this.estudio = estudio;
     }
     
-    @Override
     public void mostrarDetalles() {
         System.out.println("Detalles de la película:");
         System.out.println("ID: " + getId());

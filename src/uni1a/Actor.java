@@ -5,14 +5,12 @@ public class Actor {
     private String nacionalidad;
     private int anioNacimiento;
 
-    // Constructor
     public Actor(String nombre, String nacionalidad, int anioNacimiento) {
         this.nombre = nombre;
         this.nacionalidad = nacionalidad;
         this.anioNacimiento = anioNacimiento;
     }
 
-    // Métodos de acceso
     public String getNombre() {
         return nombre;
     }
@@ -25,9 +23,9 @@ public class Actor {
         return anioNacimiento;
     }
 
-    // Método para mostrar la información del actor de forma legible
-    @Override
     public String toString() {
-        return nombre + " - " + nacionalidad + " (" + anioNacimiento + ")";
+        return "Actor: " + nombre +
+               " | Nacionalidad: " + nacionalidad +
+               " | Nacimiento: " + anioNacimiento;
     }
 }

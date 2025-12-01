@@ -7,18 +7,15 @@ public class Temporada {
     private int numero;
     private List<String> episodios;
 
-    // Constructor
     public Temporada(int numero) {
         this.numero = numero;
         this.episodios = new ArrayList<>();
     }
 
-    // Agregar un nuevo episodio
     public void agregarEpisodio(String titulo) {
         episodios.add(titulo);
     }
 
-    // Obtener información
     public int getNumero() {
         return numero;
     }
@@ -27,8 +24,7 @@ public class Temporada {
         return episodios;
     }
 
-    // Mostrar la temporada con sus episodios
-    @Override
+   
     public String toString() {
         return "Temporada " + numero + ": " + episodios;
     }
